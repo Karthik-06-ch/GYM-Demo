@@ -1,7 +1,7 @@
 import { THEME } from './theme';
 
 // Single phone/WhatsApp source variable — all phone displays and wa.me links derive from this
-const WHATSAPP_DIGITS = '919000000000';
+const WHATSAPP_DIGITS = '918074265070';
 
 export function formatIndianPhone(digits: string): string {
   const clean = digits.replace(/\D/g, '');
