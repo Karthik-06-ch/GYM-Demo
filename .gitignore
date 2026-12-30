@@ -1,0 +1,15 @@
+# Dependencies & build
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Local env & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Duplicate root assets & local reference video (images are served from public/images/)
+/*.jpg
+*.mp4
