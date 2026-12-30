@@ -223,18 +223,22 @@ export function PricingPage() {
         </div>
       </section>
 
-      {/* FAQ BEFORE YOU JOIN (White) */}
+      {/* FAQ BEFORE YOU JOIN (White, 2-column split) */}
       <section className="bg-white py-20 sm:py-24 px-4 sm:px-6 lg:px-10 border-t border-black/5">
-        <div className="max-w-4xl mx-auto">
-          <SectionTag label="MEMBERSHIP FAQ" />
-          <BlurHeading className="mt-4 mb-10">
-            <TwoToneHeading
-              lead="BEFORE "
-              muted="YOU JOIN."
-              className="text-3xl sm:text-5xl"
-            />
-          </BlurHeading>
-          <FaqAccordion items={pricing.faqs} />
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <SectionTag label="MEMBERSHIP FAQ" />
+            <BlurHeading className="mt-4">
+              <TwoToneHeading
+                lead="BEFORE "
+                muted="YOU JOIN."
+                className="text-3xl sm:text-5xl"
+              />
+            </BlurHeading>
+          </div>
+          <div className="lg:col-span-7">
+            <FaqAccordion items={pricing.faqs} />
+          </div>
         </div>
       </section>
 

@@ -61,34 +61,17 @@ export function ResultCard({ story }: { story: ResultStory }) {
 
         {/* Top badges */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FF4D1F] text-white font-mono-label text-[10px] font-bold">
+          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FF4D1F] text-white font-mono-label text-[10px] font-bold whitespace-nowrap">
             {story.weeks}
           </span>
-          <span className="font-mono-label text-[10px] text-white bg-[#0D1014]/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-full">
+          <span className="font-mono-label text-[10px] text-white bg-[#0D1014]/75 backdrop-blur-sm border border-white/15 px-2.5 py-1 rounded-full whitespace-nowrap">
             {SITE_CONFIG.sampleStoryLabel}
           </span>
         </div>
 
-        {/* Name plate at bottom when quote is hidden */}
-        <div
-          className={`absolute bottom-4 left-4 right-4 transition-opacity duration-300 ${
-            revealed ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'
-          }`}
-        >
-          <p className="font-mono-label text-[10px] text-[#FF4D1F] font-semibold">
-            {story.program}
-          </p>
-          <h3 className="font-heading font-extrabold text-lg uppercase text-white tracking-tight mt-0.5">
-            {story.name}
-          </h3>
-          <p className="font-mono-label text-[10px] text-white/70 mt-1">
-            Tap or hover for story
-          </p>
-        </div>
-
         {/* Glass quote box slides up on hover or tap */}
         <div
-          className={`absolute inset-x-3 bottom-3 rounded-[14px] bg-[#0D1014]/75 backdrop-blur-md border border-white/20 p-4 text-white transition-all duration-300 ease-out ${
+          className={`absolute inset-x-3 bottom-3 rounded-[14px] bg-[#0D1014]/80 backdrop-blur-md border border-white/20 p-4 text-white transition-all duration-300 ease-out ${
             revealed
               ? 'translate-y-0 opacity-100'
               : 'translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100'
@@ -103,16 +86,27 @@ export function ResultCard({ story }: { story: ResultStory }) {
         </div>
       </div>
 
-      {/* Two stat chips under card */}
-      <div className="p-4 bg-white flex flex-wrap gap-2">
-        {story.stats.map((stat) => (
-          <span
-            key={stat}
-            className="font-mono-label text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-[#F2F4F8] text-[#0D1014] border border-black/10"
-          >
-            {stat}
-          </span>
-        ))}
+      {/* Member name + program + two stat chips under card */}
+      <div className="p-5 bg-white flex-1 flex flex-col justify-between gap-4">
+        <div>
+          <h3 className="font-heading font-black text-xl uppercase text-[#0D1014] tracking-tight">
+            {story.name}
+          </h3>
+          <p className="font-mono-label text-[10px] text-[#5E6778] mt-1">
+            {story.program} · Tap or hover photo for quote
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {story.stats.map((stat) => (
+            <span
+              key={stat}
+              className="font-mono-label text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-[#F2F4F8] text-[#0D1014] border border-black/10"
+            >
+              {stat}
+            </span>
+          ))}
+        </div>
       </div>
     </article>
   );

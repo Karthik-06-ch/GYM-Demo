@@ -191,6 +191,14 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="sm:col-span-2 rounded-[16px] bg-[#F2F4F8] border border-black/10 p-7 flex flex-col justify-center">
+                <SectionTag label="COACH CREDENTIALS" />
+                <TwoToneHeading
+                  lead="QUALIFIED TO COACH. "
+                  muted="PROVEN ON THE FLOOR."
+                  className="mt-3 text-2xl sm:text-4xl"
+                />
+              </div>
               {about.headTrainer.tiles.map((tile, idx) => (
                 <div
                   key={tile.title}
@@ -350,32 +358,43 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 6. FOUR PRINCIPLES IN DARK CARDS (Dark Slate transition) */}
-      <section className="bg-[#0D1014] text-white pb-20 sm:pb-28 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto pt-8 border-t border-white/10">
-          <SectionTag label={about.principles.tag} dark />
-          <BlurHeading className="mt-4 mb-10">
-            <TwoToneHeading
-              lead={about.principles.headingLead}
-              muted={about.principles.headingMuted}
-              dark
-              className="text-3xl sm:text-5xl"
-            />
-          </BlurHeading>
+      {/* 6. FOUR PRINCIPLES IN DARK BENTO CONTAINER (Light header + unified dark 4-column card) */}
+      <section className="bg-[#F2F4F8] text-[#0D1014] py-20 sm:py-28 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <SectionTag label={about.principles.tag} />
+              <BlurHeading className="mt-4">
+                <TwoToneHeading
+                  lead={about.principles.headingLead}
+                  muted={about.principles.headingMuted}
+                  className="text-3xl sm:text-5xl"
+                />
+              </BlurHeading>
+            </div>
+            <p className="text-sm sm:text-base text-[#5E6778] max-w-md leading-relaxed">
+              Every training cycle at our Madhapur floor is anchored around four repeatable coaching standards.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {about.principles.items.map((item) => {
+          <div className="rounded-[18px] bg-[#0D1014] text-white border border-white/10 overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 shadow-xl">
+            {about.principles.items.map((item, idx) => {
               const Icon =
                 PRINCIPLE_ICONS[item.id as keyof typeof PRINCIPLE_ICONS] ?? Compass;
               return (
                 <div
                   key={item.id}
-                  className="rounded-[16px] bg-[#151A21] border border-white/10 p-6 flex flex-col justify-between min-h-[190px]"
+                  className="p-6 sm:p-7 flex flex-col justify-between min-h-[210px] hover:bg-[#151A21] transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#FF4D1F]/15 border border-[#FF4D1F]/30 flex items-center justify-center text-[#FF4D1F]">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-label text-xs font-bold text-[#FF4D1F]">
+                      0{idx + 1} /
+                    </span>
+                    <div className="w-10 h-9 -skew-x-12 bg-[#151A21] border border-white/15 flex items-center justify-center text-white">
+                      <Icon className="w-4 h-4 skew-x-12 text-[#FF4D1F]" aria-hidden="true" />
+                    </div>
                   </div>
-                  <div className="mt-6">
+                  <div className="mt-10">
                     <h3 className="font-heading font-black uppercase text-lg text-white tracking-tight">
                       {item.title}
                     </h3>

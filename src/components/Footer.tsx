@@ -11,28 +11,35 @@ gsap.registerPlugin(ScrollTrigger);
 export function Footer() {
   const ecgWrapRef = useRef<HTMLDivElement | null>(null);
   const ecgPathRef = useRef<SVGPathElement | null>(null);
+  const ecgPulseRef = useRef<SVGPathElement | null>(null);
   const reducedMotion = useReducedMotion();
   const openStatus = useGymOpenStatus();
 
   useEffect(() => {
     const wrap = ecgWrapRef.current;
     const path = ecgPathRef.current;
-    if (!wrap || !path) return;
+    const pulse = ecgPulseRef.current;
+    if (!wrap || !path || !pulse) return;
 
     const length = path.getTotalLength();
     if (reducedMotion) {
       path.style.strokeDasharray = `${length}`;
       path.style.strokeDashoffset = '0';
+      pulse.style.opacity = '0';
       return;
     }
 
     path.style.strokeDasharray = `${length}`;
     path.style.strokeDashoffset = `${length}`;
 
+    const pulseLen = 180;
+    pulse.style.strokeDasharray = `${pulseLen} ${length}`;
+    pulse.style.strokeDashoffset = `${pulseLen}`;
+
     const ctx = gsap.context(() => {
       gsap.to(path, {
         strokeDashoffset: 0,
-        duration: 1.8,
+        duration: 1.5,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: wrap,
@@ -40,6 +47,17 @@ export function Footer() {
           once: true,
         },
       });
+
+      gsap.fromTo(
+        pulse,
+        { strokeDashoffset: pulseLen },
+        {
+          strokeDashoffset: -(length + pulseLen),
+          duration: 3.2,
+          repeat: -1,
+          ease: 'none',
+        }
+      );
     }, wrap);
 
     return () => ctx.revert();
@@ -54,8 +72,8 @@ export function Footer() {
             {SITE_CONFIG.brand.footerEstTag}
           </p>
           <h2 className="font-heading font-black uppercase tracking-[-0.03em] leading-[0.95] text-3xl sm:text-5xl lg:text-6xl max-w-4xl">
-            <span className="text-white">TRAIN WITH PURPOSE. </span>
-            <span className="text-[#8A94A6]">SHOW UP DAILY.</span>
+            <span className="text-white">{SITE_CONFIG.brand.footerTaglineLead}</span>
+            <span className="text-[#8A94A6]">{SITE_CONFIG.brand.footerTaglineMuted}</span>
           </h2>
         </div>
 
@@ -174,7 +192,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Thin line with orange ECG heartbeat pulse that draws itself on scroll */}
+        {/* Thin line with orange ECG heartbeat pulse that draws itself on scroll + traveling pulse */}
         <div ref={ecgWrapRef} className="relative py-4" aria-hidden="true">
           <svg
             viewBox="0 0 1200 72"
@@ -182,19 +200,26 @@ export function Footer() {
             preserveAspectRatio="none"
             className="w-full h-12 sm:h-16"
           >
-            <line
-              x1="0"
-              y1="40"
-              x2="1200"
-              y2="40"
+            <path
+              d="M0 40 L200 40 L212 28 L222 50 L232 20 L242 56 L252 34 L260 40 L480 40 L495 40 L506 24 L518 54 L530 10 L544 64 L556 30 L566 40 L780 40 L792 26 L804 52 L814 18 L826 58 L836 32 L846 40 L1200 40"
               stroke="rgba(255,255,255,0.12)"
-              strokeWidth="1"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               ref={ecgPathRef}
-              d="M0 40 L480 40 L495 40 L506 24 L518 54 L530 10 L544 64 L556 30 L566 40 L635 40 L646 28 L656 50 L666 18 L678 58 L688 34 L696 40 L1200 40"
+              d="M0 40 L200 40 L212 28 L222 50 L232 20 L242 56 L252 34 L260 40 L480 40 L495 40 L506 24 L518 54 L530 10 L544 64 L556 30 L566 40 L780 40 L792 26 L804 52 L814 18 L826 58 L836 32 L846 40 L1200 40"
+              stroke="rgba(255,77,31,0.45)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              ref={ecgPulseRef}
+              d="M0 40 L200 40 L212 28 L222 50 L232 20 L242 56 L252 34 L260 40 L480 40 L495 40 L506 24 L518 54 L530 10 L544 64 L556 30 L566 40 L780 40 L792 26 L804 52 L814 18 L826 58 L836 32 L846 40 L1200 40"
               stroke="#FF4D1F"
-              strokeWidth="2.2"
+              strokeWidth="2.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />

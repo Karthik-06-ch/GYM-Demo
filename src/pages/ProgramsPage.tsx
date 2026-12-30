@@ -209,28 +209,28 @@ export function ProgramsPage() {
                   onClick={() => setActiveHowStep(idx)}
                   className="py-6 first:pt-0 cursor-pointer group"
                 >
-                  <div className="flex items-start gap-5">
-                    <span
-                      className={`shrink-0 inline-flex items-center justify-center w-12 h-9 -skew-x-12 font-mono-label text-xs font-bold transition-colors duration-300 ${
-                        lit
-                          ? 'bg-[#FF4D1F] text-white'
-                          : 'bg-[#151A21] text-[#8A94A6] border border-white/15'
-                      }`}
-                    >
-                      <span className="skew-x-12">{step.num}</span>
-                    </span>
-                    <div className="flex-1">
-                      <h3
-                        className={`font-heading font-black uppercase text-xl sm:text-2xl transition-colors duration-300 ${
-                          lit ? 'text-white' : 'text-[#8A94A6]'
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-start sm:items-center">
+                    <div className="sm:col-span-2">
+                      <span
+                        className={`inline-flex items-center justify-center w-12 h-9 -skew-x-12 font-mono-label text-xs font-bold transition-colors duration-300 ${
+                          lit
+                            ? 'bg-[#FF4D1F] text-white'
+                            : 'bg-[#151A21] text-[#FF4D1F] border border-[#FF4D1F]/40'
                         }`}
                       >
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 text-sm sm:text-base text-[#8A94A6] leading-relaxed">
-                        {step.desc}
-                      </p>
+                        <span className="skew-x-12">{step.num}</span>
+                      </span>
                     </div>
+                    <h3
+                      className={`sm:col-span-4 font-heading font-black uppercase text-xl sm:text-2xl transition-colors duration-300 ${
+                        lit ? 'text-white' : 'text-[#8A94A6]'
+                      }`}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="sm:col-span-6 text-sm text-[#8A94A6] leading-relaxed">
+                      {step.desc}
+                    </p>
                   </div>
                   {/* Thin divider that lights up in order */}
                   <div className="mt-6 h-[1.5px] w-full bg-white/10 overflow-hidden">

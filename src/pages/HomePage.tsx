@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '../site.config';
 import { PageMeta } from '../components/PageMeta';
@@ -18,10 +21,41 @@ import {
 } from '../components/MotionPrimitives';
 import { ResultCard } from '../components/ResultCard';
 import { CtaBanner } from '../components/CtaBanner';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function HomePage() {
   const { home, programs, results, stats, marqueePhrases, brand, contact } = SITE_CONFIG;
   const previewResults = results.slice(0, 3);
+  const stackRef = useRef<HTMLDivElement | null>(null);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const wrap = stackRef.current;
+    if (!wrap || reducedMotion) return;
+
+    const cards = Array.from(wrap.querySelectorAll<HTMLElement>('.sticky-program-card'));
+    const ctx = gsap.context(() => {
+      cards.forEach((card, idx) => {
+        if (idx === cards.length - 1) return;
+        const nextCard = cards[idx + 1];
+        gsap.to(card, {
+          scale: 0.96,
+          opacity: 0.85,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextCard,
+            start: 'top 75%',
+            end: 'top 25%',
+            scrub: true,
+          },
+        });
+      });
+    }, wrap);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   return (
     <>
@@ -180,11 +214,11 @@ export function HomePage() {
             </MonoTextLink>
           </div>
 
-          <div className="space-y-8 lg:space-y-12 relative">
+          <div ref={stackRef} className="space-y-8 lg:space-y-12 relative">
             {programs.map((program, idx) => (
               <div
                 key={program.id}
-                className="lg:sticky rounded-[18px] bg-[#151A21] border border-white/10 overflow-hidden shadow-2xl"
+                className="sticky-program-card origin-top will-change-transform lg:sticky rounded-[18px] bg-[#151A21] border border-white/10 overflow-hidden shadow-2xl"
                 style={{
                   top: `${88 + idx * 24}px`,
                   zIndex: idx + 1,

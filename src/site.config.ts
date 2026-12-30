@@ -122,7 +122,9 @@ export const SITE_CONFIG = {
   brand: {
     name: 'Apex Pulse Fitness',
     shortWordmark: 'APEX PULSE',
-    tagline: 'Train with purpose. Show up daily.',
+    tagline: 'Train with focus. Show up daily.',
+    footerTaglineLead: 'TRAIN WITH FOCUS. ',
+    footerTaglineMuted: 'SHOW UP DAILY.',
     estYear: '2018',
     footerEstTag: 'APEX PULSE · EST. 2018',
     city: 'Hyderabad',
@@ -214,8 +216,8 @@ export const SITE_CONFIG = {
     },
     resultsSection: {
       tag: 'MEMBER OUTCOMES',
-      headingLead: 'EVERY RESULT ',
-      headingMuted: 'HAS A PROCESS.',
+      headingLead: 'EVERY MILESTONE ',
+      headingMuted: 'FOLLOWS A METHOD.',
       linkText: 'VIEW ALL RESULTS',
     },
   },

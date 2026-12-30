@@ -87,13 +87,13 @@ export function ScrubText({
         { color: '#8A94A6' },
         {
           color: '#0D1014',
-          stagger: 0.06,
+          stagger: 0.05,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
-            start: 'top 82%',
-            end: 'bottom 45%',
-            scrub: 0.5,
+            start: 'top 86%',
+            end: 'top 32%',
+            scrub: 0.4,
           },
         }
       );
