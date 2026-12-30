@@ -213,7 +213,7 @@ export function Footer() {
 
       {/* Legal row */}
       <div className="border-t border-white/10 bg-[#0D1014] relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-5 pr-20 sm:pr-36 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#8A94A6]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-20 sm:py-5 sm:pr-40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#8A94A6]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
               © {new Date().getFullYear()} {SITE_CONFIG.brand.name}. All rights reserved.

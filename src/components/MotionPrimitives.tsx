@@ -137,26 +137,28 @@ export function BlurHeading({
     const el = ref.current;
     if (!el || reducedMotion) return;
 
+    const alreadyInView = el.getBoundingClientRect().top < window.innerHeight * 0.96;
+
     const ctx = gsap.context(() => {
       const animVars: gsap.TweenVars = {
         filter: 'blur(0px)',
         opacity: 1,
         y: 0,
-        duration: 0.85,
+        duration: 0.65,
         ease: 'power3.out',
       };
 
-      if (!immediate) {
+      if (!immediate && !alreadyInView) {
         animVars.scrollTrigger = {
           trigger: el,
-          start: 'top 86%',
+          start: 'top 96%',
           once: true,
         };
       }
 
       gsap.fromTo(
         el,
-        { filter: 'blur(12px)', opacity: 0.25, y: 18 },
+        { filter: 'blur(6px)', opacity: 0.45, y: 14 },
         animVars
       );
     }, el);

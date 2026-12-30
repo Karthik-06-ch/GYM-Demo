@@ -86,7 +86,7 @@ export function PricingPage() {
                 type="button"
                 aria-pressed={billing === 'monthly'}
                 onClick={() => setBilling('monthly')}
-                className={`px-5 py-2 rounded-full font-mono-label text-xs font-semibold cursor-pointer transition-colors ${
+                className={`px-4 sm:px-5 py-2 rounded-full font-mono-label text-[11px] sm:text-xs font-semibold cursor-pointer transition-colors ${
                   billing === 'monthly'
                     ? 'bg-[#0D1014] text-white'
                     : 'text-[#5E6778] hover:text-[#0D1014]'
@@ -98,7 +98,7 @@ export function PricingPage() {
                 type="button"
                 aria-pressed={billing === 'quarterly'}
                 onClick={() => setBilling('quarterly')}
-                className={`px-5 py-2 rounded-full font-mono-label text-xs font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 ${
+                className={`px-4 sm:px-5 py-2 rounded-full font-mono-label text-[11px] sm:text-xs font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 ${
                   billing === 'quarterly'
                     ? 'bg-[#0D1014] text-white'
                     : 'text-[#5E6778] hover:text-[#0D1014]'
@@ -146,12 +146,12 @@ export function PricingPage() {
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <h2 className="font-heading font-black uppercase text-2xl tracking-tight">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <h2 className="font-heading font-black uppercase text-xl sm:text-2xl tracking-tight">
                         {tier.name}
                       </h2>
                       {tier.popular && (
-                        <span className="px-3 py-1 rounded-full bg-[#FF4D1F] text-white font-mono-label text-[10px] font-bold">
+                        <span className="px-3 py-1 rounded-full bg-[#FF4D1F] text-white font-mono-label text-[10px] font-bold whitespace-nowrap shrink-0">
                           MOST POPULAR
                         </span>
                       )}
@@ -205,9 +205,9 @@ export function PricingPage() {
                     <SkewButton
                       variant={isDark ? 'primary' : 'dark'}
                       size="lg"
+                      fullWidth
                       href={buildWhatsAppUrl(waMessage)}
                       target="_blank"
-                      className="w-full"
                     >
                       {tier.ctaText}
                     </SkewButton>

@@ -271,7 +271,7 @@ export function ProgramsPage() {
             <div
               role="tablist"
               aria-label="Class schedule days"
-              className="flex gap-2 overflow-x-auto pb-3"
+              className="grid grid-cols-6 gap-1.5 pb-2"
             >
               {programsPage.timetable.days.map((d, idx) => {
                 const active = idx === selectedDayIdx;
@@ -282,7 +282,7 @@ export function ProgramsPage() {
                     type="button"
                     aria-selected={active}
                     onClick={() => setSelectedDayIdx(idx)}
-                    className={`px-4 py-2 rounded-full font-mono-label text-xs font-semibold shrink-0 cursor-pointer transition-colors ${
+                    className={`py-2 px-1 rounded-full font-mono-label text-[10px] font-semibold text-center cursor-pointer transition-colors ${
                       active
                         ? 'bg-[#FF4D1F] text-white'
                         : 'bg-white text-[#0D1014] border border-black/10'

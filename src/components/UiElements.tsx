@@ -97,6 +97,7 @@ interface SkewButtonProps {
   className?: string;
   showEndCap?: boolean;
   size?: 'sm' | 'md' | 'lg';
+  fullWidth?: boolean;
 }
 
 export function SkewButton({
@@ -111,6 +112,7 @@ export function SkewButton({
   className = '',
   showEndCap = true,
   size = 'md',
+  fullWidth = false,
 }: SkewButtonProps) {
   const sizeClasses =
     size === 'sm'
@@ -145,9 +147,15 @@ export function SkewButton({
 
   const innerContent = (
     <span
-      className={`group relative inline-flex items-stretch -skew-x-12 font-mono-label font-semibold overflow-hidden transition-colors duration-200 ${sizeClasses} ${variantClasses[variant]} ${className}`}
+      className={`group relative inline-flex items-stretch -skew-x-12 font-mono-label font-semibold overflow-hidden transition-colors duration-200 ${
+        fullWidth ? 'w-full' : ''
+      } ${sizeClasses} ${variantClasses[variant]} ${className}`}
     >
-      <span className={`inline-flex items-center justify-center ${padClasses}`}>
+      <span
+        className={`inline-flex items-center justify-center ${
+          fullWidth ? 'flex-1' : ''
+        } ${padClasses}`}
+      >
         <span className="skew-x-12 inline-flex items-center gap-2 whitespace-nowrap">
           {children}
         </span>
@@ -155,7 +163,7 @@ export function SkewButton({
       {hasCap && (
         <span
           aria-hidden="true"
-          className={`inline-flex items-center justify-center px-3 transition-transform duration-300 ease-out group-hover:translate-x-1 ${endCapColors[variant]}`}
+          className={`inline-flex items-center justify-center px-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1 ${endCapColors[variant]}`}
         >
           <span className="skew-x-12 inline-flex items-center">
             <SignalBarsIcon className="w-3.5 h-3.5" />
@@ -165,9 +173,13 @@ export function SkewButton({
     </span>
   );
 
+  const wrapperClass = fullWidth
+    ? 'block w-full focus-visible:outline-offset-4'
+    : 'inline-block focus-visible:outline-offset-4';
+
   if (to) {
     return (
-      <Link to={to} className="inline-block focus-visible:outline-offset-4">
+      <Link to={to} className={wrapperClass}>
         {innerContent}
       </Link>
     );
@@ -179,7 +191,7 @@ export function SkewButton({
         href={href}
         target={target}
         rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
-        className="inline-block focus-visible:outline-offset-4"
+        className={wrapperClass}
       >
         {innerContent}
       </a>
@@ -190,7 +202,7 @@ export function SkewButton({
     <button
       type={type}
       onClick={onClick}
-      className="inline-block cursor-pointer focus-visible:outline-offset-4"
+      className={`${wrapperClass} cursor-pointer`}
     >
       {innerContent}
     </button>
